@@ -143,6 +143,7 @@
   }
   .work-labels > span + span, .post-link time { color: var(--muted); font-size: 0.85rem; }
   .work-title { display: block; margin-top: 0.55rem; font-weight: 600; line-height: 1.4; }
+  .post-list { display: grid; gap: 0.8rem; }
   .post-link time { font-variant-numeric: tabular-nums; }
   .post-link h3 { margin-top: 0.35rem; font-size: clamp(1.1rem, 2vw, 1.35rem); line-height: 1.5; }
   .post-link p { margin-top: 0.45rem; color: var(--muted); font-size: 0.95rem; }
@@ -224,13 +225,23 @@
 
   <section class="section" id="blog" aria-labelledby="blog-heading">
     <h2 id="blog-heading"><span data-language="en">Blog</span><span data-language="zh">博客</span></h2>
-    <article lang="zh-CN">
-      <a class="post-link" href="./blog/talent-vs-luck/">
-        <time datetime="2026-12-29">2026-12-29</time>
-        <h3>Talent vs. Luck：为什么最成功的人，不一定是最有能力的人？</h3>
-        <p>从一个包含红色厄运与绿色机遇的 Agent-Based Model 出发，理解随机性如何影响长期成功，以及我们应该如何看待成功、失败与自己的处境。</p>
-      </a>
-    </article>
+    <div class="post-list">
+      <article>
+        <a class="post-link" href="./blog/400-google-scholar-citations/">
+          <time datetime="2026-12-29">2026-12-29</time>
+          <h3><span data-language="en">400 citations on Google Scholar</span><span data-language="zh" lang="zh-CN">Google Scholar 引用达到 400 次</span></h3>
+          <p data-language="en">Marking a milestone and thanking the people who made it possible.</p>
+          <p data-language="zh" lang="zh-CN">记下这个小里程碑，也谢谢一起做研究的合作者和读过这些工作的同行。</p>
+        </a>
+      </article>
+      <article lang="zh-CN">
+        <a class="post-link" href="./blog/talent-vs-luck/">
+          <time datetime="2026-12-29">2026-12-29</time>
+          <h3>Talent vs. Luck：为什么最成功的人，不一定是最有能力的人？</h3>
+          <p>从一个包含红色厄运与绿色机遇的 Agent-Based Model 出发，理解随机性如何影响长期成功，以及我们应该如何看待成功、失败与自己的处境。</p>
+        </a>
+      </article>
+    </div>
   </section>
 </main>
 
