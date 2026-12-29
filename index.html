@@ -114,6 +114,18 @@
     color: #555;
     font-size: 1.2rem;
   }
+  #blog {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+  }
+  #blog ul {
+    padding-left: 1.25rem;
+  }
+  #blog time {
+    color: #666;
+    font-size: 0.9rem;
+  }
   footer {
     text-align: center;
     font-size: 0.9rem;
@@ -128,7 +140,7 @@
   <div><strong>Shaobo Guo</strong></div>
   <nav>
     <a href="#">about</a>
-    <a href="#">blog</a>
+    <a href="#blog">blog</a>
     <a href="#">publications</a>
     <a href="#">cv</a>
     <button class="lang-toggle" id="langBtn">中文</button>
@@ -175,6 +187,17 @@
     <img src="./images/ChatGPT_Image.png" alt="Profile photo of Shaobo Guo" class="profile-img" />
   </div>
 </main>
+
+<section id="blog" aria-labelledby="blog-heading">
+  <h2 id="blog-heading">Blog</h2>
+  <ul>
+    <li lang="zh-CN">
+      <a href="./blog/talent-vs-luck/">Talent vs. Luck：为什么最成功的人，不一定是最有能力的人？</a>
+      <br />
+      <time datetime="2026-12-29">2026-12-29</time>
+    </li>
+  </ul>
+</section>
 
 <footer>
   &copy; 2025 Shaobo Guo. Hosted on GitHub Pages.

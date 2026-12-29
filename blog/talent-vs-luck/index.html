@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="从一个包含红色厄运与绿色机遇的 Agent-Based Model 出发，理解随机性如何影响长期成功，以及我们应该如何看待成功、失败与自己的处境。" />
+<meta name="keywords" content="社会模拟, 复杂系统, 随机性, 心理与成长" />
+<title>Talent vs. Luck：为什么最成功的人，不一定是最有能力的人？ | Shaobo Guo</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  body {
+    margin: 0;
+    color: #333;
+    background: #fff;
+    font-family: Inter, system-ui, sans-serif;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+  }
+  main {
+    max-width: 48rem;
+    margin: 2rem auto 4rem;
+    padding: 0 1.25rem;
+  }
+  a { color: #4b0082; }
+  h1, h2, h3 { line-height: 1.4; }
+  h1 { font-size: clamp(1.75rem, 5vw, 2.5rem); margin: 1rem 0 0.5rem; }
+  h2 { margin-top: 2rem; }
+  time { color: #666; }
+  blockquote {
+    margin-inline: 0;
+    padding-inline-start: 1rem;
+    border-inline-start: 3px solid #ddd;
+  }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { border: 1px solid #ddd; padding: 0.4rem 0.75rem; text-align: start; }
+  th { background: #f7f5f9; }
+  hr { border: 0; border-top: 1px solid #ddd; margin: 2rem 0; }
+</style>
+</head>
+<body>
+<main>
+  <nav><a href="../../#blog">← 返回 Blog</a></nav>
+  <article>
+    <header>
+      <h1>Talent vs. Luck：为什么最成功的人，不一定是最有能力的人？</h1>
+      <time datetime="2026-12-29">2026-12-29</time>
+    </header>
+<p>我们很容易把一个人的成功归因于他的能力、努力、判断力和自律；也很容易在看到别人取得成绩时，试图从他的经历中总结出一套可以复制的“成功方法”。</p>
+<p>与之相对，当事情不顺利时，我们又常常把原因归结为自己不够聪明、不够努力，甚至怀疑自己是不是从一开始就不如别人。</p>
+<p>但如果一个人的人生结果，不仅取决于他拥有什么能力，还取决于他在漫长过程中遇到了什么机会、经历了什么意外，那么我们应该怎样理解成功与失败？</p>
+<p>2018 年，意大利卡塔尼亚大学的研究者 Alessandro Pluchino、Alessio Emanuele Biondo 和 Andrea Rapisarda 发表了一篇很有意思的论文：</p>
+<blockquote>
+<p><strong>Talent Versus Luck: The Role of Randomness in Success and Failure</strong></p>
+</blockquote>
+<p>他们构建了一个非常简单的计算社会模型：让一群能力不同的虚拟个体经历几十年的职业生涯，在这个过程中，随机出现代表好运的绿色事件和代表厄运的红色事件。最后，他们观察每个人积累的“资本”——也就是模型中用来代表成功或财富的指标。</p>
+<p>结果颇为反直觉：能力最强的人，并不一定是最终最成功的人；一些能力接近平均水平的人，反而因为获得了更多好运而走到了分布的最顶端。</p>
+<p>这不是一项对真实人群进行追踪的社会实验，而是一个 <strong>基于主体的计算模拟（Agent-Based Model, ABM）</strong>。它不能直接证明现实人生由运气决定，却为我们理解随机性、机会和长期结果之间的关系，提供了一个值得思考的模型。</p>
+<h2>1. 实验究竟如何设计？</h2>
+<p>先看 2018 年的原始模型。研究者在一个虚拟空间中放置了 1,000 个 Agent。每个 Agent 都有一个固定的“才能值”（talent），并拥有相同的初始资本。</p>
+<p>这里的 talent 并不只指狭义的智商。论文将它宽泛地定义为能够帮助一个人抓住机会的个人特质，包括智力、技能、能力、努力、决心和承担风险的能力等。</p>
+<p>原始模型的主要参数如下：</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>设置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent 数量</td>
+<td>1,000</td>
+</tr>
+<tr>
+<td>才能值</td>
+<td>截断在 [0, 1] 区间的正态分布</td>
+</tr>
+<tr>
+<td>才能均值</td>
+<td>0.6</td>
+</tr>
+<tr>
+<td>才能标准差</td>
+<td>0.1</td>
+</tr>
+<tr>
+<td>初始资本</td>
+<td>每人 10</td>
+</tr>
+<tr>
+<td>模拟职业生涯</td>
+<td>40 年</td>
+</tr>
+<tr>
+<td>时间步长</td>
+<td>每 6 个月一步，共 80 步</td>
+</tr>
+<tr>
+<td>随机事件点</td>
+<td>500 个</td>
+</tr>
+<tr>
+<td>好运与厄运</td>
+<td>各占 50%</td>
+</tr>
+</tbody>
+</table>
+<p>研究者把 Agent 固定在一个带周期边界的二维空间中，让代表随机事件的点在空间里随机游走。事件点可能与某个 Agent 相遇，从而触发好运或厄运。</p>
+<p>模型规则非常简单：</p>
+<ul>
+<li><strong>绿色事件：好运。</strong> 当好运事件发生时，Agent 以其 talent 值对应的概率抓住机会；如果抓住，资本翻倍。</li>
+<li><strong>红色事件：厄运。</strong> 当厄运事件发生时，Agent 的资本直接减半，与 talent 无关。</li>
+<li><strong>没有事件：</strong> 资本保持不变。</li>
+</ul>
+<p>例如，一个 talent 值为 0.8 的 Agent，遇到绿色事件时有 80% 的概率成功利用机会，让资本翻倍；但如果遇到红色事件，他仍然只能承受资本减半的结果。</p>
+<p>这套规则表达了一个重要的区分：<strong>能力影响一个人把机会转化为成果的概率，但能力本身不能决定机会何时出现，也不能让人免受所有意外。</strong></p>
+<h2>2. 模拟结果：能力与最终成功并不一一对应</h2>
+<p>在原始模型的一次典型模拟中，研究者观察到几个重要现象。</p>
+<h3>2.1 能力分布是正态的，成功分布却高度不均</h3>
+<p>初始时，1,000 个 Agent 的 talent 值集中在均值 0.6 附近，呈近似正态分布。所有人的初始资本也完全相同。</p>
+<p>但经过 40 年、80 个时间步的演化后，最终资本分布变得极不均衡：少数 Agent 积累了大量资本，大多数 Agent 的资本则相对较少。</p>
+<p>论文报告，这次模拟的资本分布尾部可以用幂律曲线近似拟合，斜率约为 -1.27。研究者还报告，在这次模拟中，财富分布符合经典的帕累托“二八现象”：20% 的 Agent 拥有约 80% 的总资本。</p>
+<p>需要注意，二八比例是这次原始模型结果中的一个观察，不是所有幂律分布必然满足的数学定律。</p>
+<h3>2.2 最成功的人，不是才能值最高的人</h3>
+<p>更有意思的是，最终资本最高的 Agent，其 talent 值约为 <strong>0.61</strong>，仅略高于群体平均值 0.6。</p>
+<p>而 talent 值最高的 Agent，talent 约为 <strong>0.89</strong>，最终资本却只有 <strong>0.625</strong>，甚至低于所有人一开始拥有的 10 个单位资本。</p>
+<p>换句话说，在这个模型里，能力最强的人并没有取得最高的成功；能力接近平均水平的人，却因为更有利的随机经历，积累了最多的资本。</p>
+<p>这并不是说能力没有用。高 talent 的 Agent 在遇到好运时，更容易抓住机会。研究者真正展示的是：<strong>拥有更强的机会转化能力，并不等于一定会获得更多机会；而长期结果是两者共同作用的产物。</strong></p>
+<h3>2.3 最成功的人，往往也是最幸运的人</h3>
+<p>研究者进一步统计了每个 Agent 一生中遇到的好运和厄运次数。</p>
+<p>在这次模拟中，最终资本较高的人，通常经历了更多好运；最终资本较低的人，则往往经历了更多厄运。最成功的 Agent 并不是才能值最高的那个，而是一个才能接近平均水平、同时获得了更多有利事件的个体。</p>
+<p>这里还有一个值得注意的机制：资本的变化是乘法式的。一次好运让资本翻倍，一次厄运让资本减半。早期的随机差异可能改变后续资本的基数，之后相同幅度的变化也会作用在不同的基数上。随着时间推移，差异就可能被持续放大。</p>
+<h2>3. 1,000 人与 10,000 人：两个模型不要混为一谈</h2>
+<p>网络文章中经常把“1 万个虚拟人物”和“红球、绿球”放在同一个实验描述里。严格来说，这很可能混合了两篇论文的设置。</p>
+<p>2018 年的原始 <strong>TvL（Talent versus Luck）模型</strong>使用 1,000 个 Agent，同时包含好运和厄运事件，也就是绿色和红色事件。</p>
+<p>2020 年，Damien Challet、Alessandro Pluchino、Alessio Emanuele Biondo 和 Andrea Rapisarda 发表了后续研究：</p>
+<blockquote>
+<p><strong>On the Origins of Extreme Wealth Inequality in the Talent vs Luck Model</strong></p>
+</blockquote>
+<p>这篇论文研究了一个简化版本，称为 <strong>STvL（Simplified Talent versus Luck）模型</strong>。它只保留好运事件，进一步分析随机机会、才能差异和乘法积累如何共同产生极端财富不平等。</p>
+<p>论文中的一个模拟设置包含：</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>设置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent 数量</td>
+<td>10,000</td>
+</tr>
+<tr>
+<td>好运事件点</td>
+<td>5,000</td>
+</tr>
+<tr>
+<td>才能均值</td>
+<td>0.6</td>
+</tr>
+<tr>
+<td>才能标准差</td>
+<td>0.1</td>
+</tr>
+<tr>
+<td>初始资本</td>
+<td>在 [0.5, 1.5] 区间均匀分布</td>
+</tr>
+<tr>
+<td>模拟步数</td>
+<td>30</td>
+</tr>
+</tbody>
+</table>
+<p>在这个简化模型中，Agent 遇到好运事件后，仍然是以与 talent 值相对应的概率成功利用机会，使资本翻倍；但模型不再包含红色厄运事件。</p>
+<p>研究者发现，最终资本分布仍然呈现明显的重尾特征。论文报告的幂律尾部拟合指数约为 1.6。不过作者也指出，这个分布并不是严格的纯幂律；在统计比较中，截断幂律或对数正态分布也可能提供更好的描述。</p>
+<p>因此，更准确的说法是：<strong>1,000 人、红绿事件的设置来自 2018 年原始模型；10,000 人的设置来自 2020 年只保留好运事件的简化模型。</strong> 两项研究相关，但并不是同一组实验参数。</p>
+<h2>4. 这个实验真正说明了什么？</h2>
+<p>我认为，这个模型最重要的价值，不是给出“运气比能力重要”这样一个简单结论，而是提醒我们：当结果由能力、机会和连续的随机事件共同决定时，最终成就并不能完整地反映一个人的真实能力。</p>
+<h3>第一，成功不等于能力的纯粹排序</h3>
+<p>我们经常通过结果来反推能力：一个人升职了，所以他一定更优秀；一个人创业成功了，所以他的判断一定更正确；一个人取得了很高的收入，所以他一定比别人更努力。</p>
+<p>但这种推断可能存在偏差。</p>
+<p>结果是多种因素共同作用的产物。我们看到的是一个人最终站在哪里，却很难完整观察他曾经遇到过哪些机会、承受过哪些风险，以及哪些关键事件只是碰巧发生。</p>
+<p>如果只用最终结果评价一个人，就可能把运气带来的优势误认为全部来自能力，也可能把不利环境造成的结果误认为个人能力不足。</p>
+<h3>第二，能力重要，但机会同样重要</h3>
+<p>模型并没有让 talent 失去作用。相反，talent 决定了 Agent 能否抓住好运。</p>
+<p>如果一个人完全没有准备，即使机会出现，也未必能够转化为成果。能力、经验和持续投入，能够提高我们识别机会、利用机会的概率。</p>
+<p>但反过来，准备充分也不意味着机会一定会按时到来。</p>
+<p>所以，比起把能力和运气看成互相排斥的两种解释，更合理的理解是：<strong>能力决定我们如何回应机会，随机性影响机会何时、以什么方式出现在我们面前。</strong></p>
+<h3>第三，长期结果可能放大早期的随机差异</h3>
+<p>乘法过程有一个很重要的特点：同样一次增长或损失，作用在不同的基数上，带来的绝对变化并不一样。</p>
+<p>一次翻倍可能让已经积累的资本迅速扩大；一次减半也可能让此前积累的成果大幅缩水。这样的过程持续很多轮之后，初始条件相近的人也可能走向截然不同的结果。</p>
+<p>现实世界当然比这个模型复杂得多，但它提醒我们：人生并不是一场每个人都在相同条件下、只凭能力进行的线性竞赛。</p>
+<h2>5. 不要迷恋成功学，也不要因为暂时的困境否定自己</h2>
+<p>我想把这篇论文带给普通读者的启发，落在两个看似简单、但并不容易做到的事情上。</p>
+<p><strong>第一，不要过度迷恋成功学。</strong></p>
+<p>我们看到的成功故事，往往是从结果倒推原因的故事。成功者可以把自己的经历整理成一套清晰的方法：坚持、专注、自律、选择、执行力……这些品质可能确实重要，但故事里往往很少呈现那些没有发生的机会、偶然的帮助、时代的窗口，以及同样努力却没有得到相同结果的人。</p>
+<p>这容易让我们产生一种错觉：只要复制成功者的路径，就应该得到相似的结果。</p>
+<p>但现实不是这样。成功经验可以借鉴，却不能被当作确定性的公式。一个人的成功值得尊重，但不应该被神化；一个人的失败也不应该被简单归因于他不够努力。</p>
+<p><strong>第二，遇到困难时，不要轻易怀疑自己的价值。</strong></p>
+<p>如果你认真准备了一次机会，却没有得到想要的结果；如果你付出了很多努力，进展却仍然缓慢；如果你看到能力和经历不如自己的人，暂时走到了更前面——请不要急着得出“我不够好”的结论。</p>
+<p>一次失败只是一次经历，不是对你全部能力的判决。一个阶段的处境，也不是你人生的最终排名。</p>
+<p>当然，这并不意味着我们应该把所有问题都归咎于运气，更不是让人消极等待好运。我们仍然需要学习、积累、行动、复盘，也需要主动寻找更好的环境和更多的机会。</p>
+<p>但在努力的同时，也要给自己一点耐心：承认随机性，接受暂时无法控制的部分，把注意力放回那些仍然可以改变的事情上。</p>
+<p>你可以努力提高自己抓住机会的能力，也可以尽可能走到机会更多的地方；你可以从失败中总结经验，但不必把每一次失败都变成对自我的否定。</p>
+<p><strong>努力不能保证每一次都成功，但它能让我们在机会出现时，有更大的概率接住它。</strong></p>
+<h2>结语</h2>
+<p>Talent vs. Luck 模型并没有告诉我们，人生只需要运气，也没有证明努力和能力不重要。</p>
+<p>它真正提醒我们的，是一个更谦逊也更宽容的事实：<strong>成功并不完全是个人能力的证明，失败也不完全是个人能力的否定。</strong></p>
+<p>对已经成功的人，理解运气意味着保持谦逊，不要把所有成果都归功于自己；对暂时不顺利的人，理解运气意味着保留信心，不要因为眼前的结果就否定长期的努力。</p>
+<p>我们无法控制人生中所有的红球和绿球，但仍然可以持续提升自己的能力，做好准备，寻找机会，并在不顺利的时候继续向前。</p>
+<p>不必迷信成功者总结出来的唯一道路，也不必因为暂时没有得到想要的结果，就怀疑自己是不是不够优秀。</p>
+<p><strong>认真生活，持续行动，保持开放。把能做的事情做好，也给随机性留一点空间。</strong></p>
+<hr />
+<h2>References</h2>
+<ol>
+<li>
+<p>Pluchino, A., Biondo, A. E., &amp; Rapisarda, A. (2018). <em>Talent Versus Luck: The Role of Randomness in Success and Failure</em>. Advances in Complex Systems, 21(3–4), 1850014. <a href="https://doi.org/10.1142/S0219525918500145">https://doi.org/10.1142/S0219525918500145</a></p>
+<ul>
+<li>arXiv: <a href="https://arxiv.org/abs/1802.07068">https://arxiv.org/abs/1802.07068</a></li>
+<li>Published paper: <a href="https://www.iris.unict.it/bitstream/20.500.11769/333245/1/TvL%20paper%20published%20ACS2018.pdf">https://www.iris.unict.it/bitstream/20.500.11769/333245/1/TvL paper published ACS2018.pdf</a></li>
+</ul>
+</li>
+<li>
+<p>Challet, D., Pluchino, A., Biondo, A. E., &amp; Rapisarda, A. (2020). <em>On the Origins of Extreme Wealth Inequality in the Talent vs Luck Model</em>. Advances in Complex Systems, 23(2), 2050004.</p>
+<ul>
+<li>arXiv: <a href="https://arxiv.org/abs/1907.04237">https://arxiv.org/abs/1907.04237</a></li>
+<li>Publication page: <a href="https://csh.ac.at/publication/the-origins-of-extreme-wealth-inequality-in-the-talent-versus-luck-model/">https://csh.ac.at/publication/the-origins-of-extreme-wealth-inequality-in-the-talent-versus-luck-model/</a></li>
+</ul>
+</li>
+</ol>
+<p><em>注：本文介绍的是基于主体的计算模型，而非对真实人群进行的随机对照实验。模型结论依赖其参数与规则，适合用于理解一种可能的机制，不应直接外推为现实社会中个人成功概率的定量规律。</em></p>
+  </article>
+</main>
+</body>
+</html>
