@@ -1,220 +1,254 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Shaobo Guo</title>
-<!-- Google Fonts: Inter -->
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
-<!-- Font Awesome -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<meta name="description" content="Shaobo Guo (郭少博), algorithm engineer at ByteDance working on computer vision and multimodal large language models." />
+<title>Shaobo Guo · 郭少博</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --primary-color: #4B0082;
-    --text-color: #333;
-    --bg-color: #fff;
+    color-scheme: light;
+    --background: #fbf9f6;
+    --surface: #fffdfb;
+    --ink: #242034;
+    --muted: #5f596b;
+    --accent: #5d3584;
+    --accent-soft: #eee6f4;
+    --line: #e4dce8;
+    --heading-font: 'Instrument Serif', Georgia, serif;
   }
+  *, *::before, *::after { box-sizing: border-box; }
   body {
     margin: 0;
-    font-family: 'Inter', sans-serif;
-    background: var(--bg-color);
-    color: var(--text-color);
-    line-height: 1.8;
+    background: var(--background);
+    color: var(--ink);
+    font: 1rem/1.65 'Instrument Sans', system-ui, sans-serif;
   }
-  header {
+  h1, h2, h3, p { margin: 0; }
+  a { color: inherit; text-underline-offset: 0.2em; }
+  a:hover { color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  html[lang="en"] [data-language="zh"], html[lang="zh-CN"] [data-language="en"] { display: none; }
+  .wrap { width: min(100% - 3rem, 69rem); margin-inline: auto; }
+  .site-header { border-bottom: 1px solid var(--line); }
+  .header-inner {
+    min-height: 4.5rem;
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    padding: 1rem 2rem;
-    background: var(--bg-color);
-    border-bottom: 1px solid #ddd;
+    gap: 0.5rem 1.25rem;
+    padding-block: 0.65rem;
   }
-  header strong {
-    font-size: 1.2rem;
-  }
-  nav {
-    display: flex;
-    align-items: center;
-  }
-  nav a {
-    margin-left: 1rem;
-    text-decoration: none;
-    color: var(--text-color);
-    font-weight: 500;
-  }
-  nav a:hover {
-    color: var(--primary-color);
-  }
-  .lang-toggle {
-    margin-left: 1rem;
-    border: 1px solid var(--primary-color);
-    background: transparent;
-    color: var(--primary-color);
-    border-radius: 6px;
-    padding: 0.3rem 0.6rem;
-    font-size: 0.9rem;
+  .brand { font-size: 1.125rem; font-weight: 700; text-decoration: none; }
+  .site-nav, .profile-links { display: flex; flex-wrap: wrap; align-items: center; }
+  .site-nav { gap: 0.45rem clamp(0.85rem, 3vw, 1.8rem); }
+  .site-nav a { color: var(--muted); font-size: 0.9rem; text-decoration: none; }
+  .site-nav a:hover { color: var(--accent); text-decoration: underline; }
+  .language-button {
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    background: var(--surface);
+    color: var(--accent);
+    padding: 0.4rem 0.7rem;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
     cursor: pointer;
-    transition: all 0.3s;
   }
-  .lang-toggle:hover {
-    background: var(--primary-color);
-    color: #fff;
-  }
-  main.container {
+  .language-button:hover { background: var(--accent-soft); }
+  .intro {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
-    max-width: 1000px;
-    margin: 2rem auto;
-    padding: 0 1rem;
-    align-items: center;
+    grid-template-columns: minmax(0, 1fr) minmax(12rem, 16rem);
+    grid-template-areas: "heading portrait" "details portrait";
+    grid-template-rows: 1fr 1fr;
+    gap: 0.8rem clamp(2rem, 8vw, 7rem);
+    padding-block: clamp(2.75rem, 7vw, 5.5rem);
   }
-  .content {
-    padding-right: 1rem;
+  .intro-heading { grid-area: heading; align-self: end; }
+  .intro-details { grid-area: details; }
+  .intro h1 {
+    font-family: var(--heading-font);
+    font-size: clamp(3.25rem, 7.5vw, 6rem);
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    line-height: 0.98;
   }
-  .profile-img {
-    border-radius: 12px;
-    width: 100%;
-    max-width: 300px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  .intro h1 span {
+    display: block;
+    margin-top: 0.75rem;
+    color: var(--muted);
+    font: 500 clamp(1.05rem, 2.5vw, 1.35rem)/1.4 'Instrument Sans', system-ui, sans-serif;
+    letter-spacing: normal;
   }
-  h1, h2 {
-    margin-top: 0;
-  }
-  a {
-    color: var(--primary-color);
+  .role { margin-top: 1.25rem; color: var(--accent); font-weight: 700; }
+  .bio { max-width: 38rem; color: var(--muted); }
+  .bio strong { color: var(--ink); font-weight: 600; }
+  .profile-links { gap: 0.6rem; margin-top: 1.5rem; }
+  .profile-links a {
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    background: var(--surface);
+    color: var(--accent);
+    font-size: 0.9rem;
+    font-weight: 600;
     text-decoration: none;
   }
-  a:hover {
-    text-decoration: underline;
+  .profile-links a:hover { background: var(--accent-soft); }
+  .portrait {
+    grid-area: portrait;
+    align-self: center;
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 0.4rem solid var(--surface);
+    border-radius: 1.25rem;
+    box-shadow: 0 0 0 1px var(--line), 0 0.9rem 2rem #39264819;
   }
-  .social-icons {
-    margin-top: 1rem;
-    display: flex;
-    justify-content: center;
+  .section {
+    display: grid;
+    grid-template-columns: minmax(10rem, 0.8fr) minmax(0, 2.2fr);
+    gap: 1.25rem 2.5rem;
+    padding-block: clamp(2rem, 5vw, 3.5rem);
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 1rem;
   }
-  .social-icons a {
-    display: inline-block;
-    margin: 0 0.3rem;
-    background: #f0f0f0;
-    border-radius: 50%;
-    width: 36px;
-    height: 36px;
-    line-height: 36px;
-    text-align: center;
-    transition: 0.3s;
+  .section h2 {
+    font: 400 clamp(2.3rem, 4vw, 3.5rem)/1.1 var(--heading-font);
   }
-  .social-icons a:hover {
-    background: var(--primary-color);
+  html[lang="zh-CN"] .section h2 { font-size: clamp(1.65rem, 3vw, 2.05rem); }
+  .work-list { margin: 0; padding: 0; list-style: none; }
+  .work-list li + li { margin-top: 0.8rem; }
+  .work-link, .post-link {
+    display: block;
+    padding: 1.05rem 1.2rem;
+    border: 1px solid var(--line);
+    border-radius: 0.8rem;
+    background: var(--surface);
+    text-decoration: none;
   }
-  .social-icons a:hover i {
-    color: #fff;
+  .work-link:hover, .post-link:hover { border-color: var(--accent); }
+  .work-labels { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; }
+  .work-labels > span:first-child {
+    padding: 0.1rem 0.55rem;
+    border-radius: 0.3rem;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 700;
   }
-  .social-icons i {
-    color: #555;
-    font-size: 1.2rem;
+  .work-labels > span + span, .post-link time { color: var(--muted); font-size: 0.85rem; }
+  .work-title { display: block; margin-top: 0.55rem; font-weight: 600; line-height: 1.4; }
+  .post-link time { font-variant-numeric: tabular-nums; }
+  .post-link h3 { margin-top: 0.35rem; font-size: clamp(1.1rem, 2vw, 1.35rem); line-height: 1.5; }
+  .post-link p { margin-top: 0.45rem; color: var(--muted); font-size: 0.95rem; }
+  .site-footer { padding-block: 1.25rem 2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
+  @media (max-width: 44rem) {
+    .wrap { width: min(100% - 2rem, 69rem); }
+    .intro {
+      grid-template-columns: minmax(0, 1fr) clamp(4.5rem, 22vw, 8rem);
+      grid-template-areas: "heading portrait" "details details";
+      grid-template-rows: auto auto;
+      gap: 1.25rem 0.8rem;
+    }
+    .intro-heading { align-self: center; }
+    .intro h1 { font-size: clamp(2.6rem, 10vw, 4.5rem); }
+    .portrait { border-width: 0.25rem; border-radius: 0.8rem; }
+    .section { grid-template-columns: 1fr; }
   }
-  #blog {
-    max-width: 1000px;
-    margin: 2rem auto;
-    padding: 0 1rem;
-  }
-  #blog ul {
-    padding-left: 1.25rem;
-  }
-  #blog time {
-    color: #666;
-    font-size: 0.9rem;
-  }
-  footer {
-    text-align: center;
-    font-size: 0.9rem;
-    color: #777;
-    margin: 2rem 0;
+  @media (max-width: 30rem) {
+    .site-nav { width: 100%; }
+    .language-button { margin-left: auto; }
   }
 </style>
 </head>
 <body>
-
-<header>
-  <div><strong>Shaobo Guo</strong></div>
-  <nav>
-    <a href="#">about</a>
-    <a href="#blog">blog</a>
-    <a href="#">publications</a>
-    <a href="#">cv</a>
-    <button class="lang-toggle" id="langBtn">中文</button>
-  </nav>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./">Shaobo Guo</a>
+    <nav class="site-nav" aria-label="Site navigation">
+      <a href="#about"><span data-language="en">About</span><span data-language="zh">关于我</span></a>
+      <a href="#research"><span data-language="en">Research</span><span data-language="zh">研究成果</span></a>
+      <a href="#blog"><span data-language="en">Blog</span><span data-language="zh">博客</span></a>
+      <button class="language-button" id="langBtn" type="button" lang="zh-CN" hidden>中文</button>
+    </nav>
+  </div>
 </header>
 
-<main class="container">
-  <div class="content">
-
-    <!-- 英文版介绍 -->
-    <div id="intro-en">
-      <p><strong>Shaobo Guo (郭少博)</strong>. I'm currently working as a full-time algorithm engineer at Bytedance.</p>
-
-      <p>My work focuses on areas such as <strong>computer vision</strong> and <strong>multi-modal large language models</strong>. 
-      I have extensive experience in applying advanced algorithms to real-world business scenarios, building end-to-end systems that 
-      directly support and optimize company operations. Over the past few years, I have led or participated in multiple 
-      projects that significantly improved efficiency and solved complex business problems through intelligent algorithmic design and 
-      system-level implementation.</p>
+<main class="wrap">
+  <section class="intro" id="about" aria-labelledby="name">
+    <div class="intro-heading">
+      <h1 id="name">Shaobo Guo <span lang="zh-CN">郭少博</span></h1>
+      <p class="role" data-language="en">Algorithm Engineer at ByteDance</p>
+      <p class="role" data-language="zh" lang="zh-CN">字节跳动算法工程师</p>
     </div>
-
-    <!-- 中文版介绍（默认隐藏） -->
-    <div id="intro-zh" style="display:none;">
-      <p><strong>郭少博</strong>，现任字节跳动算法工程师，主要研究方向包括<strong>计算机视觉</strong>与<strong>多模态大语言模型</strong>。</p>
-
-      <p>在工作中，我专注于将算法能力落地到具体的业务场景，构建端到端的智能系统，直接支撑并优化公司运营。
-      过去几年中，我主导或参与了多个项目，通过算法设计与系统实现解决了复杂的业务问题，显著提升了效率与智能化水平。</p>
+    <div class="intro-details">
+      <p class="bio" data-language="en">My work focuses on areas such as <strong>computer vision</strong> and <strong>multi-modal large language models</strong>. I have extensive experience in applying advanced algorithms to real-world business scenarios, building end-to-end systems that directly support and optimize company operations. Over the past few years, I have led or participated in multiple projects that significantly improved efficiency and solved complex business problems through intelligent algorithmic design and system-level implementation.</p>
+      <p class="bio" data-language="zh" lang="zh-CN">主要研究方向包括<strong>计算机视觉</strong>与<strong>多模态大语言模型</strong>。在工作中，我专注于将算法能力落地到具体的业务场景，构建端到端的智能系统，直接支撑并优化公司运营。过去几年中，我主导或参与了多个项目，通过算法设计与系统实现解决了复杂的业务问题，显著提升了效率与智能化水平。</p>
+      <div class="profile-links">
+        <a href="mailto:absorbguo@gmail.com"><span data-language="en">Email</span><span data-language="zh">邮件</span></a>
+        <a href="https://github.com/absorbguo">GitHub</a>
+        <a href="https://scholar.google.com/citations?user=RdDDC9MAAAAJ&amp;hl=zh-CN">Google Scholar</a>
+      </div>
     </div>
+    <img class="portrait" src="./images/ChatGPT_Image.png" alt="Illustrated portrait of Shaobo Guo" width="1024" height="1536" />
+  </section>
 
-    <h2>Conference Publications</h2>
-    <p><strong>ICCV 2025</strong> — <a href="https://arxiv.org/abs/2412.01818v1">Beyond Text-Visual Attention: Exploiting Visual Cues for Effective Token Pruning in VLMs</a></p>
+  <section class="section" id="research" aria-labelledby="research-heading">
+    <h2 id="research-heading"><span data-language="en">Research</span><span data-language="zh">研究成果</span></h2>
+    <ul class="work-list" role="list">
+      <li>
+        <a class="work-link" href="https://arxiv.org/abs/2412.01818v1">
+          <span class="work-labels"><span>ICCV 2025</span><span data-language="en">Conference paper</span><span data-language="zh">会议论文</span></span>
+          <span class="work-title" lang="en">Beyond Text-Visual Attention: Exploiting Visual Cues for Effective Token Pruning in VLMs</span>
+        </a>
+      </li>
+      <li>
+        <a class="work-link" href="https://arxiv.org/abs/2511.18262v1">
+          <span class="work-labels"><span>Mammothmoda2.0</span><span data-language="en">Technical report</span><span data-language="zh">技术报告</span></span>
+          <span class="work-title" lang="en">Mammoth2: A Unified AR Diffusion Framework for Multimodal Understanding and Generation</span>
+        </a>
+      </li>
+      <li>
+        <a class="work-link" href="https://arxiv.org/abs/2406.18193">
+          <span class="work-labels"><span>Mammothmoda1.0</span><span data-language="en">Technical report</span><span data-language="zh">技术报告</span></span>
+          <span class="work-title" lang="en">Mammothmoda: Multi-modal large language model</span>
+        </a>
+      </li>
+    </ul>
+  </section>
 
-    <h2>Tech Reports</h2>
-    <p><strong>Mammothmoda1.0</strong> — <a href="https://arxiv.org/abs/2406.18193">Mammothmoda: Multi-modal large language model</a></p>
-    <p><strong>Mammothmoda2.0</strong> — <a href="https://arxiv.org/abs/2511.18262v1">Mammoth2: A Unified AR Diffusion Framework for Multimodal Understanding and Generation</a></p>
-
-    <div class="social-icons">
-      <a href="mailto:absorbguo@gmail.com"><i class="fas fa-envelope"></i></a>
-      <a href="https://github.com/absorbguo" target="_blank"><i class="fab fa-github"></i></a>
-      <a href="https://scholar.google.com/citations?user=RdDDC9MAAAAJ&hl=zh-CN" target="_blank"><i class="fas fa-graduation-cap"></i></a>
-    </div>
-  </div>
-
-  <div>
-    <img src="./images/ChatGPT_Image.png" alt="Profile photo of Shaobo Guo" class="profile-img" />
-  </div>
+  <section class="section" id="blog" aria-labelledby="blog-heading">
+    <h2 id="blog-heading"><span data-language="en">Blog</span><span data-language="zh">博客</span></h2>
+    <article lang="zh-CN">
+      <a class="post-link" href="./blog/talent-vs-luck/">
+        <time datetime="2026-12-29">2026-12-29</time>
+        <h3>Talent vs. Luck：为什么最成功的人，不一定是最有能力的人？</h3>
+        <p>从一个包含红色厄运与绿色机遇的 Agent-Based Model 出发，理解随机性如何影响长期成功，以及我们应该如何看待成功、失败与自己的处境。</p>
+      </a>
+    </article>
+  </section>
 </main>
 
-<section id="blog" aria-labelledby="blog-heading">
-  <h2 id="blog-heading">Blog</h2>
-  <ul>
-    <li lang="zh-CN">
-      <a href="./blog/talent-vs-luck/">Talent vs. Luck：为什么最成功的人，不一定是最有能力的人？</a>
-      <br />
-      <time datetime="2026-12-29">2026-12-29</time>
-    </li>
-  </ul>
-</section>
-
-<footer>
-  &copy; 2025 Shaobo Guo. Hosted on GitHub Pages.
-</footer>
-
+<footer class="wrap site-footer">&copy; Shaobo Guo</footer>
 <script>
-  const langBtn = document.getElementById('langBtn');
-  const introEn = document.getElementById('intro-en');
-  const introZh = document.getElementById('intro-zh');
+  const languageButton = document.getElementById('langBtn');
+  const navigation = document.querySelector('.site-nav');
+  const portrait = document.querySelector('.portrait');
 
-  langBtn.addEventListener('click', () => {
-    const isEnglish = introEn.style.display !== 'none';
-    introEn.style.display = isEnglish ? 'none' : 'block';
-    introZh.style.display = isEnglish ? 'block' : 'none';
-    langBtn.textContent = isEnglish ? 'EN' : '中文';
+  languageButton.hidden = false;
+  languageButton.addEventListener('click', () => {
+    const showChinese = document.documentElement.lang === 'en';
+    document.documentElement.lang = showChinese ? 'zh-CN' : 'en';
+    languageButton.lang = showChinese ? 'en' : 'zh-CN';
+    languageButton.textContent = showChinese ? 'English' : '中文';
+    navigation.setAttribute('aria-label', showChinese ? '站点导航' : 'Site navigation');
+    portrait.alt = showChinese ? '郭少博的插画头像' : 'Illustrated portrait of Shaobo Guo';
   });
 </script>
-
 </body>
 </html>
