@@ -1,0 +1,15 @@
+#comments {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #ddd;
+}
+
+#comments h2 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+#comments > p {
+  margin: 0 0 1rem;
+  color: #595460;
+}
